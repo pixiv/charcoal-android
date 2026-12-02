@@ -56,10 +56,10 @@ jobs:
           ls | sed -e s/\.svg// | awk '{print $1 ".svg " "ic_charcoal_" tolower($1) "_inline.svg"}' | xargs -n 2 mv
           cd -
 
-          npx vd-tool -c -in icons/svg/32 -out charcoal-android/src/main/res/drawable/
-          npx vd-tool -c -in icons/svg/24 -out charcoal-android/src/main/res/drawable/
-          npx vd-tool -c -in icons/svg/16 -out charcoal-android/src/main/res/drawable/
-          npx vd-tool -c -in icons/svg/Inline -out charcoal-android/src/main/res/drawable/
+          npx vd-tool@4.0.2 -c -in icons/svg/32 -out charcoal-android/src/main/res/drawable/
+          npx vd-tool@4.0.2 -c -in icons/svg/24 -out charcoal-android/src/main/res/drawable/
+          npx vd-tool@4.0.2 -c -in icons/svg/16 -out charcoal-android/src/main/res/drawable/
+          npx vd-tool@4.0.2 -c -in icons/svg/Inline -out charcoal-android/src/main/res/drawable/
 
           rm -rf icons
 
