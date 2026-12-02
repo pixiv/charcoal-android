@@ -9,7 +9,7 @@
   "type": "module",
   "author": "pixiv",
   "dependencies": {
-    "quicktype-core": "^7.0.39",
-    "yargs": "^17.7.2"
+    "quicktype-core": "^26.0.0",
+    "yargs": "^18.2.0"
   }
 }
