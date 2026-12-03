@@ -38,13 +38,17 @@ data class BorderRadius (
 
 @Serializable
 data class Color (
-    val transparent: Assertive,
+    val assertive: Assertive,
     val background1: Assertive,
     val background2: Assertive,
+    val border: Assertive,
+    val brand: Assertive,
     val icon6: Assertive,
     val link1: Assertive,
     val link2: Assertive,
+    val success: Assertive,
     val surface1: Assertive,
+    val surface10: Assertive,
     val surface2: Assertive,
     val surface3: Assertive,
     val surface4: Assertive,
@@ -52,18 +56,14 @@ data class Color (
     val surface7: Assertive,
     val surface8: Assertive,
     val surface9: Assertive,
-    val surface10: Assertive,
     val text1: Assertive,
     val text2: Assertive,
     val text3: Assertive,
     val text4: Assertive,
     val text5: Assertive,
-    val brand: Assertive,
-    val assertive: Assertive,
-    val warning: Assertive,
-    val success: Assertive,
+    val transparent: Assertive,
     val updatedItem: Assertive,
-    val border: Assertive
+    val warning: Assertive
 )
 
 @Serializable
