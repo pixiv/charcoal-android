@@ -8,10 +8,9 @@ permissions:
   contents: read
 
 jobs:
+  # ドキュメントを生成する job
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # gh-pages ブランチへの push に必要
 
     steps:
     - uses: actions/checkout@v7
@@ -32,6 +31,28 @@ jobs:
         mkdir -p docs
         mv ./charcoal-android/build/dokka/html docs/android_view
         mv ./charcoal-android-compose/build/dokka/html docs/compose
+
+    - name: Upload documents
+      uses: actions/upload-artifact@v7.0.2
+      with:
+        name: docs
+        path: docs
+        if-no-files-found: error
+        retention-days: 1
+
+  # 生成したドキュメントを gh-pages へデプロイする job
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # gh-pages ブランチへの push に必要
+
+    steps:
+    - name: Download documents
+      uses: actions/download-artifact@v8.0.2
+      with:
+        name: docs
+        path: docs
 
     - name: Deploy
       uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
