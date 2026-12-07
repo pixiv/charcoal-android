@@ -34,6 +34,11 @@ jobs:
           npm run foundation-gen generate -- --input="theme.json" --output="../../charcoal-android/src/main/res/values" --outputJson="../../charcoal-android-compose/assets/generated/" --outputKotlin="../../charcoal-android-compose/src/main/java/net/pixiv/charcoal/android/compose/generated"
           rm theme.json
 
+      - name: Install vd-tool
+        run: |
+          cd scripts/icon-tools/
+          npm ci --ignore-scripts
+
       - name: Export icons from Figma
         env:
           FIGMA_FILE_URL: ${{ secrets.FIGMA_FILE_URL }}
@@ -59,10 +64,10 @@ jobs:
           ls | sed -e s/\.svg// | awk '{print $1 ".svg " "ic_charcoal_" tolower($1) "_inline.svg"}' | xargs -n 2 mv
           cd -
 
-          npx vd-tool@4.0.2 -c -in icons/svg/32 -out charcoal-android/src/main/res/drawable/
-          npx vd-tool@4.0.2 -c -in icons/svg/24 -out charcoal-android/src/main/res/drawable/
-          npx vd-tool@4.0.2 -c -in icons/svg/16 -out charcoal-android/src/main/res/drawable/
-          npx vd-tool@4.0.2 -c -in icons/svg/Inline -out charcoal-android/src/main/res/drawable/
+          ./scripts/icon-tools/node_modules/.bin/vd-tool -c -in icons/svg/32 -out charcoal-android/src/main/res/drawable/
+          ./scripts/icon-tools/node_modules/.bin/vd-tool -c -in icons/svg/24 -out charcoal-android/src/main/res/drawable/
+          ./scripts/icon-tools/node_modules/.bin/vd-tool -c -in icons/svg/16 -out charcoal-android/src/main/res/drawable/
+          ./scripts/icon-tools/node_modules/.bin/vd-tool -c -in icons/svg/Inline -out charcoal-android/src/main/res/drawable/
 
           rm -rf icons
 

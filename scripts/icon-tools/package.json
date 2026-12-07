@@ -1,0 +1,10 @@
+{
+  "name": "icon-tools",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "author": "pixiv",
+  "dependencies": {
+    "vd-tool": "4.0.2"
+  }
+}
