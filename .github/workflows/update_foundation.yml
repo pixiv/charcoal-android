@@ -34,7 +34,7 @@ jobs:
 
           curl -L https://unpkg.com/@charcoal-ui/theme@latest/theme.json -o theme.json
 
-          npm install
+          npm ci --ignore-scripts
           npm run foundation-gen generate -- --input="theme.json" --output="../../charcoal-android/src/main/res/values" --outputJson="../../charcoal-android-compose/assets/generated/" --outputKotlin="../../charcoal-android-compose/src/main/java/net/pixiv/charcoal/android/compose/generated"
           rm theme.json
 
@@ -68,5 +68,5 @@ jobs:
       - name: Create Pull Request
         run: |
           cd scripts/create-pull-request/
-          npm install
+          npm ci --ignore-scripts
           npm run create-pull-request -- --owner="${{github.repository_owner}}" --repo="${GITHUB_REPOSITORY#*/}" --baseBranch="main"
