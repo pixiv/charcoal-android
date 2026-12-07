@@ -5,6 +5,7 @@
   "private": true,
   "author": "pixiv",
   "dependencies": {
+    "@charcoal-ui/icons-cli": "^6.4.1",
     "vd-tool": "4.0.2"
   }
 }

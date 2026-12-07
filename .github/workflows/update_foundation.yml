@@ -34,7 +34,7 @@ jobs:
           npm run foundation-gen generate -- --input="theme.json" --output="../../charcoal-android/src/main/res/values" --outputJson="../../charcoal-android-compose/assets/generated/" --outputKotlin="../../charcoal-android-compose/src/main/java/net/pixiv/charcoal/android/compose/generated"
           rm theme.json
 
-      - name: Install vd-tool
+      - name: Install icon tools
         run: |
           cd scripts/icon-tools/
           npm ci --ignore-scripts
@@ -44,7 +44,7 @@ jobs:
           FIGMA_FILE_URL: ${{ secrets.FIGMA_FILE_URL }}
           FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
         run: |
-          OUTPUT_ROOT_DIR=icons npx @charcoal-ui/icons-cli@latest figma:export --format svg
+          OUTPUT_ROOT_DIR=icons ./scripts/icon-tools/node_modules/.bin/icons-cli figma:export --format svg
 
       - name: Convert icons to VectorDrawable
         run: |
