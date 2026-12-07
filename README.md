@@ -109,7 +109,9 @@ dependencies {
 
 ## Requirements
 
-- minSdk 23+
+- minSdk
+    - `charcoal-android-view`: 23+
+    - `charcoal-compose`: 24+
 - compileSdk
     - `charcoal-android-view`: 35+
     - `charcoal-compose`: 37+
