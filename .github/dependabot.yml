@@ -24,3 +24,9 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+  - package-ecosystem: "npm"
+    directory: "/scripts/icon-tools"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
