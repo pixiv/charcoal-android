@@ -5,21 +5,19 @@ on:
     - cron: '0 11 * * 1-5'
   workflow_dispatch:
 
-permissions:
-  contents: write
-  pull-requests: write
-
-env:
-  FIGMA_FILE_URL: ${{secrets.FIGMA_FILE_URL}}
-  FIGMA_TOKEN: ${{secrets.FIGMA_TOKEN}}
-  GITHUB_ACCESS_TOKEN: ${{secrets.GITHUB_TOKEN}}
+permissions: {}
 
 jobs:
-  build:
+  # 生成物を作る job
+  generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up node
         uses: actions/setup-node@v7.1.0
@@ -32,14 +30,19 @@ jobs:
 
           curl -L https://unpkg.com/@charcoal-ui/theme@latest/theme.json -o theme.json
 
-          npm install
+          npm ci --ignore-scripts
           npm run foundation-gen generate -- --input="theme.json" --output="../../charcoal-android/src/main/res/values" --outputJson="../../charcoal-android-compose/assets/generated/" --outputKotlin="../../charcoal-android-compose/src/main/java/net/pixiv/charcoal/android/compose/generated"
           rm theme.json
 
-      - name: Update icon
+      - name: Export icons from Figma
+        env:
+          FIGMA_FILE_URL: ${{ secrets.FIGMA_FILE_URL }}
+          FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
         run: |
           OUTPUT_ROOT_DIR=icons npx @charcoal-ui/icons-cli@latest figma:export --format svg
 
+      - name: Convert icons to VectorDrawable
+        run: |
           cd icons/svg/32
           ls | sed -e s/\.svg// | awk '{print $1 ".svg " "ic_charcoal_" tolower($1) "_32.svg"}' | xargs -n 2 mv
           cd -
@@ -63,8 +66,62 @@ jobs:
 
           rm -rf icons
 
-      - name: Create Pull Request
+      - name: Upload generated files
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: foundation
+          path: |
+            charcoal-android/src/main/res/values
+            charcoal-android/src/main/res/drawable
+            charcoal-android-compose/assets/generated
+            charcoal-android-compose/src/main/java/net/pixiv/charcoal/android/compose/generated
+          if-no-files-found: error
+          retention-days: 1
+
+  # 生成物から Pull Request を作る job
+  create-pull-request:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Download generated files
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: foundation
+          path: ${{ runner.temp }}/foundation
+
+      # 生成物を置き場所にコピーする
+      - name: Apply generated files
+        run: |
+          for dir in \
+            charcoal-android/src/main/res/values \
+            charcoal-android/src/main/res/drawable \
+            charcoal-android-compose/assets/generated \
+            charcoal-android-compose/src/main/java/net/pixiv/charcoal/android/compose/generated
+          do
+            cp -R "$RUNNER_TEMP/foundation/$dir/." "$dir/"
+          done
+
+      - name: Install dependencies
         run: |
           cd scripts/create-pull-request/
-          npm install
+          npm ci --ignore-scripts
+
+      - name: Create Pull Request
+        env:
+          GITHUB_ACCESS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd scripts/create-pull-request/
           npm run create-pull-request -- --owner="${{github.repository_owner}}" --repo="${GITHUB_REPOSITORY#*/}" --baseBranch="main"
