@@ -6,7 +6,7 @@ android-minSdk = "24"
 # charcoal-android-view は Compose に依存しないため、利用側の対応 OS を広く保つ
 android-view-minSdk = "23"
 android-gradle = "9.5.3"
-dokka = "2.2.0"
+dokka = "2.3.0"
 kotlin = "2.4.20"
 ktlint = "1.8.0"
 ktlintGradle = "14.2.0"
