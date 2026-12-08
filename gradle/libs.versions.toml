@@ -32,7 +32,7 @@ groupie = "2.9.0"
 viewbinding-ktx = "1.2.3"
 
 [libraries]
-androidx-compose-bom = { module = "androidx.compose:compose-bom", version = "2026.09.00" }
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version = "2026.11.01" }
 androidx-compose-ui = { module = "androidx.compose.ui:ui" }
 androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
 androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
