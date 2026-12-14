@@ -50,6 +50,7 @@ internal enum class CatalogComposeM3Page(val title: String) {
     AlertDialog("AlertDialog"),
     Tab("Tab"),
     TopAppBar("TopAppBar"),
+    TextField("TextField"),
     ;
 
     fun createIntent(context: Context): Intent = when (this) {
@@ -60,6 +61,7 @@ internal enum class CatalogComposeM3Page(val title: String) {
         AlertDialog -> CatalogM3AlertDialogActivity.createIntent(context)
         Tab -> CatalogM3TabActivity.createIntent(context)
         TopAppBar -> CatalogM3TopAppBarActivity.createIntent(context)
+        TextField -> CatalogM3TextFieldActivity.createIntent(context)
     }
 }
 

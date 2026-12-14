@@ -67,6 +67,9 @@
             android:name=".compose.m3.CatalogM3TopAppBarActivity"
             android:exported="false" />
         <activity
+            android:name=".compose.m3.CatalogM3TextFieldActivity"
+            android:exported="false" />
+        <activity
             android:name=".compose.m2.CatalogComposeActivity"
             android:exported="false" />
         <activity
