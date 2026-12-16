@@ -22,7 +22,6 @@ import net.pixiv.charcoal.android.compose.theme.CharcoalTheme
  * ) {
  *     Tab(
  *         selected = ..., onClick = ...,
- *         selectedContentColor = CharcoalTabDefaults.selectedContentColor,
  *         unselectedContentColor = CharcoalTabDefaults.unselectedContentColor,
  *         text = { Text("...") },
  *     )
@@ -30,30 +29,25 @@ import net.pixiv.charcoal.android.compose.theme.CharcoalTheme
  * ```
  */
 object CharcoalTabDefaults {
-    /** 選択中 Tab のコンテンツ色。 */
-    val selectedContentColor: Color @Composable @ReadOnlyComposable get() = CharcoalTheme.colorToken.text1
-
     /** 非選択 Tab のコンテンツ色。 */
     val unselectedContentColor: Color @Composable @ReadOnlyComposable get() = CharcoalTheme.colorToken.text3
-
-    /** 選択中 Tab のインジケータ色。 */
-    val indicatorColor: Color @Composable @ReadOnlyComposable get() = CharcoalTheme.colorToken.brand
 
     /** 選択中 Tab のインジケータの高さ。 */
     val IndicatorHeight: Dp = 2.dp
 
     /**
-     * Charcoal の色・高さを当てた Tab のインジケータ。
+     * Charcoal の高さを当てた Tab のインジケータ。
      * SecondaryTabRow の `indicator` で `Modifier.tabIndicatorOffset(selectedTabIndex)` を渡して使う。
      */
     @Composable
     fun Indicator(
         modifier: Modifier = Modifier,
-        color: Color = indicatorColor,
+        height: Dp = IndicatorHeight,
+        color: Color = CharcoalTheme.colorToken.brand,
     ) {
         TabRowDefaults.SecondaryIndicator(
             modifier = modifier,
-            height = IndicatorHeight,
+            height = height,
             color = color,
         )
     }
