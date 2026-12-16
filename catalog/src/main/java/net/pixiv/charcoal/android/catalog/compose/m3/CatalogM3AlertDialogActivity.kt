@@ -82,7 +82,6 @@ private fun M3AlertDialogCatalog(onNavigationClick: () -> Unit) {
                     { Text("本文のテキストです。bodyMedium（regular16）で描かれます。") }
                 },
                 containerColor = CharcoalAlertDialogDefaults.containerColor,
-                titleContentColor = CharcoalAlertDialogDefaults.titleContentColor,
                 textContentColor = CharcoalAlertDialogDefaults.textContentColor,
             )
         }

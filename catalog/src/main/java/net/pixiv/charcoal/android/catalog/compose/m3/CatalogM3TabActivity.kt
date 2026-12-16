@@ -51,7 +51,6 @@ private fun M3TabCatalog(onNavigationClick: () -> Unit) {
                 Tab(
                     selected = selected == index,
                     onClick = { selected = index },
-                    selectedContentColor = CharcoalTabDefaults.selectedContentColor,
                     unselectedContentColor = CharcoalTabDefaults.unselectedContentColor,
                     text = { Text(title) },
                 )

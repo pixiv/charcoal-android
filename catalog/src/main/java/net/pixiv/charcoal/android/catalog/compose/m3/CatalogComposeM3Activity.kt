@@ -19,7 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import net.pixiv.charcoal.android.compose.m3.component.CharcoalDividerDefaults
 import net.pixiv.charcoal.android.compose.theme.CharcoalTheme
 
 /** Material3 版の実装一覧。各項目から個別の画面へ遷移する。 */
@@ -76,7 +75,7 @@ private fun CatalogComposeM3(
     ) {
         CatalogComposeM3Page.entries.forEach { page ->
             CatalogPageRow(title = page.title, onClick = { onPageClick(page) })
-            HorizontalDivider(color = CharcoalDividerDefaults.color)
+            HorizontalDivider()
         }
     }
 }
