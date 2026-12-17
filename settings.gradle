@@ -2,7 +2,14 @@ pluginManagement {
     repositories {
         google()
         mavenCentral()
-        gradlePluginPortal()
+        // Google・Maven Central 以外から取るグループは、exclusiveContent で取るリポジトリを 1 つに決めてここに足す
+        exclusiveContent {
+            forRepository { gradlePluginPortal() }
+            filter {
+                includeGroupAndSubgroups "org.jlleitschuh.gradle"
+                includeGroupAndSubgroups "io.github.gradle-nexus"
+            }
+        }
     }
 }
 
