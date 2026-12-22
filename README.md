@@ -147,6 +147,40 @@ JDK 17 をインストールしてください。
 
 通常の `testDebugUnitTest` ではスクリーンショットテストは実行されません。
 
+## Dependency verification
+
+Google・Maven Central 以外のリポジトリから取る依存とプラグインは、取得したファイルの sha256 を
+`gradle/verification-metadata.xml` の値と照合します
+（[Gradle の Dependency verification](https://docs.gradle.org/current/userguide/securing_dependencies.html)）。
+対象は、`settings.gradle` の `exclusiveContent` に書いたグループです。
+
+### 対象のバージョンを上げるとき
+
+新しいバージョンの hash が無いとビルドが失敗するので、同じブランチで hash を書き足します。
+Dependabot が作った PR では、PR のブランチを取得して同じ手順を行い、コミットを足します。
+
+```sh
+./gradlew --write-verification-metadata sha256 help
+```
+
+1. 上のコマンドで、新しいバージョンの `<component>` を書き足す
+2. 古いバージョンの `<component>` を消す
+3. 書き足された hash を確かめ、`origin` に確かめた方法と日付を書く
+    - 取得元から直接ダウンロードしたファイルの `shasum -a 256` の値と比べる
+    - GitHub のリリースに同じファイルが付いている場合は、その値とも比べる
+4. リリースノートと、更新前後の `./gradlew buildEnvironment` の差分を確かめる
+5. `./gradlew :catalog:assembleDebug ktlintCheck` が通ることを確かめる
+
+### 対象のグループを足す・外すとき
+
+`settings.gradle` の `exclusiveContent` と、`verification-metadata.xml` の `trust` の正規表現を同じグループにそろえ、
+上の手順で hash を生成します。外したグループの `<component>` は消します。
+
+### 照合で失敗したとき
+
+- 失敗の内容は `build/reports/dependency-verification/` のレポートで確認できます
+- バージョンを変えていないのに失敗したときは、hash を書き換える前に、取得元のファイルが変わった理由を調べます
+
 ## Documentation
 
 - [Android View](https://pixiv.github.io/charcoal-android/android_view/)
