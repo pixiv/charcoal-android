@@ -85,10 +85,6 @@ kotlin {
     }
 }
 
-repositories {
-    maven { url "https://www.jitpack.io" }
-}
-
 dependencies {
     implementation project(':charcoal-android')
     implementation project(':charcoal-android-compose')
