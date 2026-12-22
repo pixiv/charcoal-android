@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import net.pixiv.charcoal.android.compose.m3.component.CharcoalDividerDefaults
 import net.pixiv.charcoal.android.compose.m3.component.CharcoalTextFieldDefaults
 import net.pixiv.charcoal.android.compose.theme.CharcoalTheme
 
@@ -143,7 +142,7 @@ private fun TextFieldStateGroup(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        HorizontalDivider(color = CharcoalDividerDefaults.color)
+        HorizontalDivider()
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 text = group.name,
