@@ -116,6 +116,12 @@ dependencies {
     - `charcoal-android-view`: 35+
     - `charcoal-compose`: 37+
 
+## Development
+
+### JDK
+
+JDK 17 をインストールしてください。
+
 ## Screenshot test
 
 `charcoal-compose` と `catalog` は [Roborazzi](https://github.com/takahirom/roborazzi) で Composable Preview の
