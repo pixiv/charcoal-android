@@ -1,5 +1,6 @@
 package net.pixiv.charcoal.android.catalog.compose.m3
 
+import androidx.compose.foundation.interaction.FocusInteraction
 import androidx.compose.foundation.interaction.Interaction
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
@@ -128,8 +129,16 @@ internal fun CatalogLabeledControl(
  * AndroidView 版カタログの `applyPressedStateDelayed` に相当する。
  */
 internal fun catalogPressedInteractionSource(): MutableInteractionSource =
+    fixedInteractionSource(PressInteraction.Press(Offset.Zero))
+
+/** フォーカス状態を固定で描くための [MutableInteractionSource]。 */
+internal fun catalogFocusedInteractionSource(): MutableInteractionSource =
+    fixedInteractionSource(FocusInteraction.Focus())
+
+/** [interaction] だけを流し続ける [MutableInteractionSource]。触らなくてもその状態の見た目を固定で描ける。 */
+private fun fixedInteractionSource(interaction: Interaction): MutableInteractionSource =
     object : MutableInteractionSource {
-        override val interactions: Flow<Interaction> = flowOf(PressInteraction.Press(Offset.Zero))
+        override val interactions: Flow<Interaction> = flowOf(interaction)
 
         override suspend fun emit(interaction: Interaction) = Unit
 
