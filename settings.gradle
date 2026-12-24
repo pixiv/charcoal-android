@@ -3,6 +3,7 @@ pluginManagement {
         google()
         mavenCentral()
         // Google・Maven Central 以外から取るグループは、exclusiveContent で取るリポジトリを 1 つに決めてここに足す
+        // 足したグループは、gradle/verification-metadata.xml の trust の正規表現にも足して hash を生成する (README の Dependency verification)
         exclusiveContent {
             forRepository { gradlePluginPortal() }
             filter {
@@ -19,6 +20,7 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         // Google・Maven Central 以外から取るグループは、exclusiveContent で取るリポジトリを 1 つに決めてここに足す
+        // 足したグループは、gradle/verification-metadata.xml の trust の正規表現にも足して hash を生成する (README の Dependency verification)
         exclusiveContent {
             forRepository { maven { url = "https://www.jitpack.io" } }
             filter {
